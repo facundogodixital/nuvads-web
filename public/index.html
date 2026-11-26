@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="es" data-pricing="waitlist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvads · Primero te estudia. Después crea tu contenido.</title>
+  <meta name="description" content="Nuvads estudia tu marca y a tu competencia, lo guarda en un cerebro que puedes corregir y con eso crea imágenes, carruseles y videos para tus redes.">
+  <link rel="icon" href="assets/img/nuvads-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght@1,9..144,300..600&family=Sora:wght@600&display=swap">
+  <link rel="stylesheet" href="css/landing.css">
+  <!-- Antes de pintar: los colores guardados con el selector y, si hay movimiento, el estado de entrada,
+       para que la página no parpadee ni muestre los textos antes que el título. -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const pageParameters = new URLSearchParams(window.location.search);
+      const isStillRequested = pageParameters.has('still');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canAnimate = 'IntersectionObserver' in window && !isStillRequested && !prefersReducedMotion;
+      if (canAnimate) {
+        root.classList.add('has-motion');
+
+        // Si el script de la página no llega a cargar, nada queda escondido. Se mira la marca que el script
+        // pone apenas arranca, no la entrada: en una pestaña de fondo la entrada espera a que se la mire.
+        window.setTimeout(function () {
+          const hasPageScriptRun = root.classList.contains('is-ready');
+          if (!hasPageScriptRun) {
+            root.classList.remove('has-motion');
+          }
+        }, 4000);
+      }
+
+      try {
+        ['tone', 'accent'].forEach(function (name) {
+          const savedValue = window.localStorage.getItem(`nuvads-landing-${name}`);
+          const hasSavedValue = savedValue !== null && savedValue !== '';
+          if (hasSavedValue) {
+            root.setAttribute(`data-${name}`, savedValue);
+          }
+        });
+      } catch (error) {
+        // Sin acceso a lo guardado, la página se ve con los colores de siempre.
+        console.warn(error);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Íconos: se definen una vez y se usan con <use>. -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></symbol>
+    <symbol id="i-ads" viewBox="0 0 24 24"><path d="M4 10v4l3 .6V9.4L4 10ZM7 9.4 18 5v14L7 14.6M10 15.6V19"/></symbol>
+    <symbol id="i-maps" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4ZM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+  </svg>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="nav__brand" href="#inicio" aria-label="Nuvads, inicio">
+        <img src="assets/img/nuvads-lockup.svg" alt="Nuvads" width="132" height="25">
+      </a>
+      <nav class="nav__links" aria-label="Secciones" data-nav-links>
+        <a href="#te-conoce">Cómo te estudia</a>
+        <a href="#cerebro">Tu cerebro</a>
+        <a href="#competencia">Tu competencia</a>
+        <a href="#crea">Qué crea</a>
+        <a href="#precio">Precio</a>
+      </nav>
+      <a class="button button--small nav__cta" href="#lista">Sumarme a la lista</a>
+    </div>
+    <span class="nav__progress" aria-hidden="true"><i data-nav-progress></i></span>
+  </header>
+
+  <main>
+
+    <!-- Apertura -->
+    <section class="hero" id="inicio">
+      <!-- Una tira de publicaciones de las marcas de ejemplo a cada costado de la apertura. -->
+      <div class="drift drift--left" aria-hidden="true">
+        <div class="drift__track">
+          <img src="assets/img/sabila-texture.webp" alt="" width="240" height="300">
+          <img src="assets/img/cauce-halloween-1.webp" alt="" width="240" height="300">
+          <img src="assets/img/navia-orthodontics.webp" alt="" width="240" height="300">
+          <img src="assets/img/mura-case.webp" alt="" width="240" height="300">
+          <img src="assets/img/ines-forbidden.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/lagos-order.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/mura-light.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/lagos-year-end.webp" alt="" width="240" height="300" loading="lazy">
+        </div>
+      </div>
+      <div class="drift drift--right" aria-hidden="true">
+        <div class="drift__track">
+          <img src="assets/img/mura-model.webp" alt="" width="240" height="300">
+          <img src="assets/img/navia-myth.webp" alt="" width="240" height="300">
+          <img src="assets/img/cauce-leads-1.webp" alt="" width="240" height="300">
+          <img src="assets/img/sabila-routine.webp" alt="" width="240" height="300">
+          <img src="assets/img/ines-plate.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/cauce-blackfriday-style-neon.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/sabila-review.webp" alt="" width="240" height="300" loading="lazy">
+          <img src="assets/img/cauce-halloween-2.webp" alt="" width="240" height="300" loading="lazy">
+        </div>
+      </div>
+
+      <div class="wrap hero__head">
+        <div class="hero__brand">
+          <span class="logo-live" role="img" aria-label="Nuvads"></span>
+        </div>
+        <h1 class="display display--hero">
+          <span class="display__line" data-sweep>Primero te estudia.</span>
+          <span class="display__line" data-sweep>
+            <em class="voice">Después crea tu contenido.</em>
+          </span>
+        </h1>
+        <p class="lead hero__lead">
+          Nuvads lee tu sitio, tus redes, tus reseñas y tus chats, y estudia a tu competencia.
+          Guarda lo que aprende en un perfil que puedes corregir, y con eso crea imágenes, carruseles y videos.
+        </p>
+        <form class="waitlist" data-waitlist novalidate>
+          <label class="sr-only" for="waitlist-email-top">Tu email</label>
+          <input id="waitlist-email-top" class="waitlist__input" type="email" placeholder="nombre@tunegocio.com" autocomplete="email">
+          <button class="button" type="submit">Sumarme a la lista de espera<svg class="button__arrow"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="fineprint fineprint--note" data-waitlist-note aria-live="polite"></p>
+      </div>
+
+      <!-- El hilo: de algo que Nuvads leyó a la publicación que salió de ahí. Cada fuente se puede elegir. -->
+      <div class="thread" data-thread>
+        <div class="wrap thread__stage" data-thread-stage>
+          <svg class="thread__line" data-thread-svg aria-hidden="true">
+            <defs>
+              <linearGradient id="thread-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1130" y2="0">
+                <stop offset="0" style="stop-color: var(--accent)"/>
+                <stop offset="1" style="stop-color: var(--accent-2)"/>
+              </linearGradient>
+            </defs>
+            <path data-thread-path d=""/>
+          </svg>
+
+          <div class="thread__sources">
+            <p class="thread__title">Lo que leyó Nuvads</p>
+            <div class="thread__cards" role="group" aria-label="Fuentes: elige una para ver qué creó con ella">
+              <button class="source is-active" type="button" data-thread-source="0">
+                <span class="source__head"><svg><use href="#i-maps"/></svg>Una reseña de Google<span class="brand-chip"><img src="assets/img/brands/navia.svg" alt="" width="20" height="20"><span>Navia</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text">“Llegué con una urgencia y me atendieron <mark data-thread-anchor>el mismo día y sin dolor</mark>. Te explican todo antes de empezar.”</span>
+                  <span class="source__foot"><span class="stars" aria-label="5 estrellas">★★★★★</span> Carolina M. · hace 2 semanas</span>
+                </span></span>
+              </button>
+
+              <button class="source" type="button" data-thread-source="1">
+                <span class="source__head"><svg><use href="#i-chat"/></svg>Un chat de WhatsApp<span class="brand-chip"><img src="assets/img/brands/cauce.svg" alt="" width="20" height="20"><span>Cauce</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text source__text--bubble">Hola, los busco porque <mark data-thread-anchor>necesitamos más prospectos</mark>.</span>
+                  <span class="source__foot">Te lo dicen en 31 chats</span>
+                </span></span>
+              </button>
+
+              <button class="source" type="button" data-thread-source="2">
+                <span class="source__head"><svg><use href="#i-instagram"/></svg>Tu Instagram<span class="brand-chip"><img src="assets/img/brands/sabila.svg" alt="" width="20" height="20"><span>Sábila</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text">Tu foto de la crema recién abierta tuvo <mark data-thread-anchor>el doble de me gusta</mark> que tus otras publicaciones.</span>
+                  <span class="source__foot">48 publicaciones leídas</span>
+                </span></span>
+              </button>
+
+              <button class="source" type="button" data-thread-source="3">
+                <span class="source__head"><svg><use href="#i-ads"/></svg>Un anuncio de tu competencia<span class="brand-chip"><img src="assets/img/brands/navia.svg" alt="" width="20" height="20"><span>Navia</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text">Sonrisa Plus · “Limpieza dental con 30 % de descuento”. <mark data-thread-anchor>Activo desde hace 42 días</mark>.</span>
+                  <span class="source__foot">Si lo sostiene tanto tiempo, es probable que le funcione</span>
+                </span></span>
+              </button>
+
+              <button class="source" type="button" data-thread-source="4">
+                <span class="source__head"><svg><use href="#i-calendar"/></svg>Una fecha especial<span class="brand-chip"><img src="assets/img/brands/cauce.svg" alt="" width="20" height="20"><span>Cauce</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text">31 de octubre, Halloween. En tu sitio dices: <mark data-thread-anchor>“ninguna consulta sin seguimiento”</mark>.</span>
+                  <span class="source__foot">Cruza la fecha con algo real de tu negocio</span>
+                </span></span>
+              </button>
+
+              <button class="source" type="button" data-thread-source="5">
+                <span class="source__head"><svg><use href="#i-audio"/></svg>Un audio tuyo<span class="brand-chip"><img src="assets/img/brands/mura.svg" alt="" width="20" height="20"><span>Mura</span></span></span>
+                <span class="source__body"><span class="source__inner">
+                  <span class="source__text">“…antes de dibujar una pared, <mark data-thread-anchor>miramos por dónde entra el sol</mark>…”</span>
+                  <span class="source__foot">4 minutos contando cómo trabaja tu estudio</span>
+                </span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="thread__middle">
+            <span class="thread__node" data-thread-node aria-hidden="true">
+              <img src="assets/img/nuvads-logo.svg" alt="" width="58" height="33">
+            </span>
+            <span class="thread__label" data-thread-label>Lo repiten 13 reseñas</span>
+          </div>
+
+          <div class="thread__result">
+            <p class="thread__title thread__title--right">Lo que creó</p>
+            <div class="thread__pubs" data-thread-pubs>
+              <figure class="pub pub--swap is-active" data-thread-pub="0">
+                <img src="assets/img/navia-review.webp" alt="Publicación de Navia Clínica Dental con la reseña de una paciente" width="800" height="1000">
+              </figure>
+              <figure class="pub pub--swap pub--carousel" data-thread-pub="1" data-carousel>
+                <div class="carousel__track" data-carousel-track>
+                  <img src="assets/img/cauce-leads-1.webp" alt="Carrusel de Cauce: “Necesitamos más prospectos”" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-leads-2.webp" alt="Imagen del carrusel: Más prospectos no ordenan el proceso" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-leads-3.webp" alt="Imagen del carrusel: Califica antes de pasar al vendedor" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-leads-4.webp" alt="Imagen del carrusel: Dale un proceso al seguimiento" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-leads-5.webp" alt="Imagen del carrusel: ¿Quieres revisar qué pasa después de que llegan tus prospectos?" width="800" height="1000" loading="lazy">
+                </div>
+                <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Imagen anterior"><svg><use href="#i-arrow"/></svg></button>
+                <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Imagen siguiente"><svg><use href="#i-arrow"/></svg></button>
+                <span class="carousel__count" data-carousel-count aria-hidden="true">1 / 5</span>
+                <div class="carousel__dots" data-carousel-dots aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </figure>
+              <figure class="pub pub--swap" data-thread-pub="2">
+                <img src="assets/img/sabila-texture.webp" alt="Publicación de Sábila: Textura real" width="800" height="1000" loading="lazy">
+              </figure>
+              <figure class="pub pub--swap" data-thread-pub="3">
+                <img src="assets/img/navia-signs.webp" alt="Publicación de Navia: 3 señales de que te toca una limpieza" width="800" height="1000" loading="lazy">
+              </figure>
+              <figure class="pub pub--swap pub--carousel" data-thread-pub="4" data-carousel>
+                <div class="carousel__track" data-carousel-track>
+                  <img src="assets/img/cauce-halloween-1.webp" alt="Carrusel de Cauce: El susto no es Halloween" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-halloween-2.webp" alt="Imagen del carrusel: Una consulta sin retomar se enfría" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-halloween-3.webp" alt="Imagen del carrusel: Las conversaciones no deberían quedar enterradas" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-halloween-4.webp" alt="Imagen del carrusel: Un seguimiento claro ahuyenta los fantasmas" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-halloween-5.webp" alt="Imagen del carrusel: ¿Quieres ordenar el seguimiento de tus prospectos?" width="800" height="1000" loading="lazy">
+                </div>
+                <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Imagen anterior"><svg><use href="#i-arrow"/></svg></button>
+                <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Imagen siguiente"><svg><use href="#i-arrow"/></svg></button>
+                <span class="carousel__count" data-carousel-count aria-hidden="true">1 / 5</span>
+                <div class="carousel__dots" data-carousel-dots aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </figure>
+              <figure class="pub pub--swap" data-thread-pub="5">
+                <img src="assets/img/mura-light.webp" alt="Publicación de Mura Arquitectura: La luz también se diseña" width="800" height="1000" loading="lazy">
+              </figure>
+            </div>
+            <p class="thread__tag"><b data-thread-format>Imagen</b><span data-thread-origin>Navia Clínica Dental · marca de ejemplo</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primer acto: te estudia. Una mesa de lectura: elige una fuente, se ve cómo la lee y qué se lleva al cerebro. -->
+    <section class="section" id="te-conoce" data-section>
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="act" data-reveal><b>Primero</b> Te estudia</p>
+            <h2 class="display" data-sweep>Nuvads lee todo lo que tu negocio <em class="voice">ya dijo</em>.</h2>
+          </div>
+          <p class="lead" data-reveal>
+            Le das tus enlaces y, si quieres, tus conversaciones exportadas de WhatsApp, un audio y tus archivos.
+            Los lee enteros, uno por uno, y se queda con lo que sirve para comunicar.
+          </p>
+        </div>
+
+        <div class="desk" data-desk data-reveal>
+          <div class="desk__sources" role="group" aria-label="Fuentes" data-desk-strip>
+            <button class="desk__source is-active" type="button" data-desk-tab="0"><svg><use href="#i-chat"/></svg><span>Chats de WhatsApp<small>320 chats</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="1"><svg><use href="#i-maps"/></svg><span>Reseñas de Google<small>214 reseñas</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="2"><svg><use href="#i-instagram"/></svg><span>Instagram<small>48 publicaciones</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="3"><svg><use href="#i-web"/></svg><span>Sitio web<small>3 páginas</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="4"><svg><use href="#i-ads"/></svg><span>Anuncios<small>12 anuncios</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="5"><svg><use href="#i-audio"/></svg><span>Un audio tuyo<small>4 minutos</small></span><i><svg><use href="#i-check"/></svg></i></button>
+            <button class="desk__source" type="button" data-desk-tab="6"><svg><use href="#i-files"/></svg><span>Fotos y documentos<small>9 archivos</small></span><i><svg><use href="#i-check"/></svg></i></button>
+          </div>
+
+          <div class="desk__pages">
+            <article class="desk__page is-active" data-desk-page="0">
+              <div class="desk__scene">
+                <div class="mini-chat">
+                  <p class="bubble bubble--in">Hola, ¿el blanqueamiento <mark>daña el esmalte?</mark></p>
+                  <p class="bubble bubble--out">No. Bien hecho, no lo daña. Te explicamos todo antes de empezar.</p>
+                  <p class="bubble bubble--in">¿Y <mark>cuánto cuesta?</mark></p>
+                </div>
+              </div>
+              <p class="desk__line"><b>Exportas tus conversaciones</b> y Nuvads lee qué te preguntan y cómo respondes.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="1">
+              <div class="desk__scene">
+                <div class="mini-reviews">
+                  <p><span class="stars">★★★★★</span><span>Me atendieron <mark>el mismo día</mark>.</span></p>
+                  <p><span class="stars">★★★★★</span><span><mark>Te explican todo</mark> antes de empezar.</span></p>
+                  <p><span class="stars stars--low">★★☆☆☆</span><span><mark class="mark--bad">No hay dónde estacionar</mark> cerca.</span></p>
+                </div>
+              </div>
+              <p class="desk__line"><b>Lee tus reseñas una por una:</b> qué elogian, de qué se quejan y cómo cambia con el tiempo.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="2">
+              <div class="desk__scene">
+                <div class="mini-grid">
+                  <img src="assets/img/navia-emergency.webp" alt="" width="160" height="200" loading="lazy">
+                  <img src="assets/img/navia-myth.webp" alt="" width="160" height="200" loading="lazy">
+                  <img src="assets/img/navia-signs.webp" alt="" width="160" height="200" loading="lazy">
+                  <span class="found found--corner"><svg><use href="#i-heart"/></svg>El triple de me gusta</span>
+                </div>
+              </div>
+              <p class="desk__line"><b>Mira tus publicaciones</b>, lo que dices en cada reel y cuáles te funcionaron mejor.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="3">
+              <div class="desk__scene">
+                <div class="mini-site">
+                  <div class="mini-site__bar"><i></i><i></i><i></i><span>naviadental.com</span></div>
+                  <div class="mini-site__body">
+                    <img class="mini-site__logo" src="assets/img/brands/navia.svg" alt="" width="46" height="46">
+                    <span class="swatches swatches--pop"><i style="--c:#1F4E5F"></i><i style="--c:#F2785C"></i><i style="--c:#F4EFE6"></i><i style="--c:#12303B"></i></span>
+                    <span class="mini-site__aa">Aa</span>
+                  </div>
+                </div>
+              </div>
+              <p class="desk__line"><b>Lee tus páginas</b> y toma de ahí tu logo, tus colores y tus letras.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="4">
+              <div class="desk__scene">
+                <div class="mini-bars">
+                  <p><span>Urgencias el mismo día</span><i style="--w:94%"></i><b>61 días</b></p>
+                  <p><span>Ortodoncia invisible</span><i style="--w:52%"></i><b>34 días</b></p>
+                  <p><span>Blanqueamiento</span><i style="--w:16%"></i><b>9 días</b></p>
+                </div>
+              </div>
+              <p class="desk__line"><b>Lee tus anuncios</b>, lo que se escucha en sus videos y cuáles sostuviste más tiempo.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="5">
+              <div class="desk__scene">
+                <div class="mini-audio">
+                  <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <p class="mini-audio__text">“Abrí la clínica porque yo le tenía miedo al dentista…”</p>
+                </div>
+              </div>
+              <p class="desk__line"><b>Grabas un audio contando tu negocio</b>, como se lo contarías a alguien. Se queda con tu historia y con tu manera de decirla.</p>
+            </article>
+
+            <article class="desk__page" data-desk-page="6">
+              <div class="desk__scene">
+                <div class="mini-files">
+                  <span>Lista de precios.pdf</span>
+                  <span>Folleto de implantes.pdf</span>
+                  <span>Consultorio.jpg</span>
+                </div>
+              </div>
+              <p class="desk__line"><b>Lee lo que subes:</b> tu lista de precios, un folleto, fotos del local. Los datos que no están en ninguna red.</p>
+            </article>
+          </div>
+
+          <aside class="desk__brain">
+            <p class="desk__brain-title"><img src="assets/img/nuvads-logo.svg" alt="" width="42" height="24">Lo que se lleva al cerebro</p>
+            <ul class="desk__finds" data-desk-finds>
+              <li data-find="0">Te preguntan si el blanqueamiento daña el esmalte</li>
+              <li data-find="0">Preguntan mucho por el precio</li>
+              <li data-find="1">Valoran que atiendas el mismo día</li>
+              <li data-find="1">Se quejan de que cuesta estacionar</li>
+              <li data-find="2">Tus publicaciones de urgencias tienen el triple de me gusta</li>
+              <li data-find="3">Ofreces urgencias, ortodoncia e implantes</li>
+              <li data-find="3">Tu logo, tus colores y tus letras</li>
+              <li data-find="4">Tu anuncio de urgencias duró 61 días</li>
+              <li data-find="5">Abriste la clínica por tu propio miedo al dentista</li>
+              <li data-find="5">Así suenas: “Te explicamos todo”</li>
+              <li data-find="6">Tu lista de precios</li>
+            </ul>
+            <p class="desk__count"><b data-desk-count>7</b> de 7 fuentes leídas</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- El cerebro: lo que aprendió queda guardado y se corrige. -->
+    <section class="section section--tight" id="cerebro" data-section>
+      <div class="wrap">
+        <div class="head head--center">
+          <h2 class="display" data-sweep>Y lo guarda en un cerebro que no olvida.</h2>
+          <p class="lead" data-reveal>
+            Todo lo que aprendió queda en Mi marca, el perfil de tu negocio dentro de Nuvads.
+            Lo ves, lo corriges cuando quieras, y lo que corriges cambia lo que crea después.
+          </p>
+        </div>
+
+        <div class="brain" data-brain data-reveal>
+          <div class="brain__bar">
+            <img class="brain__logo" src="assets/img/brands/navia.svg" alt="" width="48" height="48">
+            <span class="brain__name">Navia Clínica Dental<small>Mi marca · marca de ejemplo</small></span>
+            <ul class="brain__log" aria-label="Lo que fue sumando">
+              <li><span>Sitio web · hace 5 días</span></li>
+              <li><span>Reseñas · hace 3 días</span></li>
+              <li><span>WhatsApp · ayer</span></li>
+              <li class="is-you"><span>Tu corrección · hoy</span></li>
+            </ul>
+          </div>
+
+          <div class="brain__body">
+            <div class="brain__main">
+              <article class="memory memory--business">
+                <h3>Tu negocio</h3>
+                <p class="memory__value">Clínica dental con urgencias el mismo día, ortodoncia invisible e implantes. Atiendes de lunes a sábado.</p>
+                <span class="origin"><svg><use href="#i-web"/></svg>Lo leyó en tu sitio web</span>
+              </article>
+
+              <article class="memory memory--identity">
+                <h3>Identidad visual</h3>
+                <div class="identity">
+                  <span class="identity__logo"><img src="assets/img/brands/navia-logo.png" alt="Logo de Navia Clínica Dental" width="170" height="74" loading="lazy"></span>
+                  <span class="identity__colors">
+                    <i style="--c:#1F4E5F">#1F4E5F</i>
+                    <i style="--c:#F2785C; --t:#2a0f08">#F2785C</i>
+                    <i style="--c:#F4EFE6; --t:#12303B">#F4EFE6</i>
+                    <i style="--c:#12303B">#12303B</i>
+                  </span>
+                  <span class="identity__type"><b>Aa</b>Sora en los títulos, Inter en los textos</span>
+                  <span class="identity__uses">
+                    <img src="assets/img/navia-review.webp" alt="" width="120" height="150" loading="lazy">
+                    <img src="assets/img/navia-emergency.webp" alt="" width="120" height="150" loading="lazy">
+                    <img src="assets/img/navia-signs.webp" alt="" width="120" height="150" loading="lazy">
+                  </span>
+                </div>
+                <span class="origin"><svg><use href="#i-web"/></svg>Lo tomó de tu sitio web</span>
+              </article>
+
+              <article class="memory memory--audience">
+                <div class="audience">
+                  <h3>Tu público</h3>
+                  <p class="tags">
+                    <span>Adultos con miedo al dentista</span>
+                    <span>Personas con una urgencia</span>
+                    <span class="tag-old" aria-hidden="true">Adultos mayores</span>
+                    <span class="tag-new">Padres de adolescentes</span>
+                  </p>
+                  <span class="origin origin--you"><svg><use href="#i-pencil"/></svg>Corregido por ti</span>
+                </div>
+
+                <!-- La prueba: la corrección del dueño cambia la publicación que viene después. -->
+                <div class="result">
+                  <p class="result__label"><svg><use href="#i-arrow"/></svg>Con este cambio, esto propone después</p>
+                  <div class="result__pub">
+                    <img src="assets/img/navia-orthodontics.webp" alt="Publicación de Navia sobre ortodoncia para adolescentes" width="224" height="280" loading="lazy">
+                    <p><b>Ortodoncia para tu hijo: qué esperar de la primera consulta</b><span>Antes le hablaba a adultos mayores.</span></p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="memory">
+                <h3>Lo que dicen tus clientes</h3>
+                <p class="memory__figure"><b>13</b>reseñas valoran que atiendas el mismo día</p>
+                <span class="origin"><svg><use href="#i-maps"/></svg>Reseñas de Google</span>
+              </article>
+
+              <article class="memory">
+                <h3>Tu manera de hablar</h3>
+                <p class="says">“Te explicamos todo antes de empezar.”</p>
+                <span class="origin"><svg><use href="#i-chat"/></svg>Chats de WhatsApp</span>
+              </article>
+
+              <article class="memory">
+                <h3>De qué hablas hoy</h3>
+                <p class="tags">
+                  <span>Urgencias</span>
+                  <span>Ortodoncia invisible</span>
+                  <span>Implantes</span>
+                </p>
+                <span class="origin"><svg><use href="#i-instagram"/></svg>Instagram</span>
+              </article>
+            </div>
+
+            <div class="memo" data-memo>
+              <p class="memo__title"><svg><use href="#i-pencil"/></svg>Aclaraciones</p>
+              <p class="memo__hint">Si Nuvads entendió algo mal, se lo escribes aquí.</p>
+              <p class="memo__input"><span data-memo-text>Nunca decimos “barato”. Decimos “accesible”.</span><i class="caret"></i></p>
+              <p class="memo__saved" data-memo-saved><svg><use href="#i-check"/></svg>Guardado. Lo tiene en cuenta en todo lo que cree.</p>
+              <ul class="memo__list" data-memo-list>
+                <li>A los pacientes les hablamos de tú.</li>
+                <li>No hacemos estética facial. Solo odontología.</li>
+                <li>No atendemos urgencias los domingos.</li>
+                <li>Las citas se confirman por WhatsApp.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tu competencia. -->
+    <section class="section" id="competencia" data-section>
+      <div class="wrap">
+        <div class="head">
+          <h2 class="display" data-sweep>Y también estudia a quienes compiten contigo.</h2>
+          <p class="lead" data-reveal>
+            Le dices quiénes son y Nuvads revisa lo que cada uno muestra en público.
+            En cada competidor busca cuatro cosas.
+          </p>
+        </div>
+
+        <div class="dossier" data-reveal>
+          <p class="dossier__label">Lo que encontró en Sonrisa Plus, uno de los competidores de Navia</p>
+          <div class="dossier__grid">
+            <div class="finding" data-loop>
+              <p class="finding__label"><svg><use href="#i-ads"/></svg>Qué anuncios le funcionan</p>
+              <div class="mini-bars mini-bars--rival">
+                <p><span>“Limpieza con 30 % de descuento”</span><i style="--w:88%"></i><b>42 días</b></p>
+                <p><span>“Primera consulta gratis”</span><i style="--w:38%"></i><b>18 días</b></p>
+                <p><span>“Brackets en cuotas”</span><i style="--w:8%"></i><b>3 días</b></p>
+              </div>
+              <p class="finding__result">Si sostiene un anuncio 42 días, es probable que le esté dando resultado.</p>
+            </div>
+
+            <div class="finding" data-loop>
+              <p class="finding__label"><svg><use href="#i-maps"/></svg>De qué se quejan sus clientes</p>
+              <div class="mini-complaints">
+                <p><span class="stars stars--low">★☆☆☆☆</span><span><mark class="mark--bad">Tres semanas</mark> para conseguir una cita.</span></p>
+                <p><span class="stars stars--low">★★☆☆☆</span><span>Nadie te dice <mark class="mark--bad">cuánto cuesta</mark> hasta que vas.</span></p>
+              </div>
+              <p class="finding__result">La espera se repite en 9 reseñas. Donde ellos fallan puede haber un lugar para ti.</p>
+            </div>
+
+            <div class="finding" data-loop>
+              <p class="finding__label"><svg><use href="#i-instagram"/></svg>Qué publica y qué gusta más</p>
+              <div class="mini-post">
+                <span class="mini-post__thumb"><img src="assets/img/rival-reel.webp" alt="" width="64" height="80" loading="lazy"><svg><use href="#i-play"/></svg></span>
+                <p><b>Reel: cómo es una limpieza</b><span><svg><use href="#i-heart"/></svg>2.300 me gusta · el que más recibió</span></p>
+              </div>
+              <p class="finding__result">Mira sus últimas publicaciones, lo que dice en sus reels y cuáles destacan.</p>
+            </div>
+
+            <div class="finding" data-loop>
+              <p class="finding__label"><svg><use href="#i-web"/></svg>Qué vende y a qué precio</p>
+              <div class="mini-prices">
+                <span>Limpieza <b>$ 25.000</b></span>
+                <span>Blanqueamiento <b>$ 90.000</b></span>
+                <span class="mini-prices__promo">Promoción: 30 % de descuento en marzo</span>
+              </div>
+              <p class="finding__result">Lee su sitio: lo que ofrece, cuánto cobra y qué promociones tiene.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict" data-reveal>
+          <p class="verdict__label">Lo que encontró en cada competidor</p>
+          <ul class="rivals">
+            <li><strong>Sonrisa Plus</strong><span class="good">Sostiene hace 42 días su anuncio de limpieza con descuento.</span><span class="bad">Sus pacientes esperan semanas por una cita.</span></li>
+            <li><strong>Dental Norte</strong><span class="good">Sus reels de ortodoncia son los más vistos.</span><span class="bad">Le reclaman la espera y que no informa precios.</span></li>
+            <li><strong>Clínica Vértice</strong><span class="good">Publica sus planes de pago en la portada.</span><span class="bad">No publica en Instagram desde hace dos meses.</span></li>
+          </ul>
+        </div>
+
+        <div class="chance" data-reveal>
+          <p class="chance__text">
+            <span class="chance__label">Lo que puedes hacer tú</span>
+            Tus pacientes valoran que los atiendas el mismo día. A dos de tus competidores les reclaman lo contrario:
+            la espera. <mark>Habla de eso.</mark>
+          </p>
+          <figure class="chance__pub">
+            <img src="assets/img/navia-emergency.webp" alt="Publicación de Navia: ¿Dolor de muelas? Te atendemos hoy" width="400" height="500" loading="lazy">
+            <figcaption>La publicación que salió de ahí</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segundo acto: crea. -->
+    <section class="section" id="crea" data-section>
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="act" data-reveal><b>Después</b> Crea</p>
+            <h2 class="display" data-sweep>Cada idea te dice <em class="voice">de dónde salió</em>.</h2>
+          </div>
+          <p class="lead" data-reveal>
+            No parte de una plantilla. Parte de una reseña, de una pregunta que te hacen a menudo,
+            de una fecha especial o de algo que le funciona a tu competencia.
+          </p>
+        </div>
+
+        <div class="ideas" data-stagger>
+          <article class="idea">
+            <img src="assets/img/navia-review.webp" alt="" width="208" height="260" loading="lazy">
+            <div class="idea__body">
+              <span class="idea__topic"><img class="brand-avatar" src="assets/img/brands/navia.svg" alt="" width="22" height="22">Reseñas de clientes</span>
+              <h3 class="idea__title">Te atienden el mismo día</h3>
+              <p class="origin"><svg><use href="#i-maps"/></svg>Sale de 13 reseñas de Google</p>
+            </div>
+          </article>
+          <article class="idea">
+            <img src="assets/img/cauce-leads-1.webp" alt="" width="208" height="260" loading="lazy">
+            <div class="idea__body">
+              <span class="idea__topic"><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22">Mitos y verdades</span>
+              <h3 class="idea__title">“Necesitamos más prospectos”</h3>
+              <p class="origin"><svg><use href="#i-chat"/></svg>Sale de 31 chats de WhatsApp</p>
+            </div>
+          </article>
+          <article class="idea">
+            <img src="assets/img/cauce-halloween-1.webp" alt="" width="208" height="260" loading="lazy">
+            <div class="idea__body">
+              <span class="idea__topic"><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22">Fechas especiales</span>
+              <h3 class="idea__title">El susto no es Halloween</h3>
+              <p class="origin"><svg><use href="#i-calendar"/></svg>Sale del calendario de tu país</p>
+            </div>
+          </article>
+        </div>
+        <p class="ideas__note" data-reveal>
+          Saca ideas de 16 temas distintos y de las próximas fechas especiales de tu país: te avisa cuáles se
+          acercan y te propone cómo cruzarlas con tu negocio. También puedes empezar con tu propia idea, con tus palabras y tus imágenes.
+        </p>
+
+        <!-- El taller: la misma idea en cada formato y en cada estilo. -->
+        <div class="studio" data-studio data-reveal>
+          <div class="studio__preview">
+            <div class="studio__stage" data-studio-stage data-format="image">
+              <figure class="pub pub--swap is-active" data-studio-panel="style-0"><img src="assets/img/cauce-blackfriday-1.webp" alt="La idea de Black Friday en vidrio 3D" width="800" height="1000" loading="lazy"></figure>
+              <figure class="pub pub--swap" data-studio-panel="style-1"><img src="assets/img/cauce-blackfriday-style-photo.webp" alt="La idea de Black Friday con una foto" width="800" height="1000" loading="lazy"></figure>
+              <figure class="pub pub--swap" data-studio-panel="style-2"><img src="assets/img/cauce-blackfriday-style-paper.webp" alt="La idea de Black Friday en papel recortado" width="800" height="1000" loading="lazy"></figure>
+              <figure class="pub pub--swap" data-studio-panel="style-3"><img src="assets/img/cauce-blackfriday-style-retro.webp" alt="La idea de Black Friday en impreso retro" width="800" height="1000" loading="lazy"></figure>
+              <figure class="pub pub--swap" data-studio-panel="style-4"><img src="assets/img/cauce-blackfriday-style-neon.webp" alt="La idea de Black Friday en neón" width="800" height="1000" loading="lazy"></figure>
+              <figure class="pub pub--swap pub--carousel" data-studio-panel="carousel" data-carousel>
+                <div class="carousel__track" data-carousel-track>
+                  <img src="assets/img/cauce-blackfriday-1.webp" alt="Carrusel de Cauce para Black Friday" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-blackfriday-2.webp" alt="Imagen del carrusel: Primero pregunta, después deriva" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-blackfriday-3.webp" alt="Imagen del carrusel: La asesoría sigue con tu vendedor" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-blackfriday-4.webp" alt="Imagen del carrusel: Ninguna consulta sin seguimiento" width="800" height="1000" loading="lazy">
+                  <img src="assets/img/cauce-blackfriday-5.webp" alt="Imagen del carrusel: ¿Quieres ordenar las consultas que llegan en Black Friday?" width="800" height="1000" loading="lazy">
+                </div>
+                <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Imagen anterior"><svg><use href="#i-arrow"/></svg></button>
+                <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Imagen siguiente"><svg><use href="#i-arrow"/></svg></button>
+                <span class="carousel__count" data-carousel-count aria-hidden="true">1 / 5</span>
+                <div class="carousel__dots" data-carousel-dots aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </figure>
+              <figure class="pub pub--swap" data-studio-panel="film">
+                <video src="assets/video/cauce-blackfriday.mp4" poster="assets/video/cauce-blackfriday.jpg" muted loop playsinline preload="none" data-studio-video aria-label="Video de textos animados de Cauce para Black Friday"></video>
+                <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sonido del video de Cauce"><svg class="sound__off" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="sound__on" aria-hidden="true"><use href="#i-sound-on"/></svg><span data-sound-label>Activar sonido</span></button>
+              </figure>
+            </div>
+            <p class="studio__idea"><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22"><span>Idea de Cauce</span><b>Black Friday: que no se acumulen las consultas</b></p>
+          </div>
+
+          <div class="studio__controls">
+            <h3 class="heading">El formato y el estilo los eliges tú</h3>
+            <p class="copy">Lo que Nuvads propone es un punto de partida. La misma idea puede ser una imagen, un carrusel o un video.</p>
+
+            <p class="studio__label">Formato</p>
+            <div class="segments" role="group" aria-label="Formatos" data-studio-formats>
+              <button class="is-active" type="button" data-studio-format="image">Imagen</button>
+              <button type="button" data-studio-format="carousel">Carrusel</button>
+              <button type="button" data-studio-format="film">Video</button>
+            </div>
+
+            <div class="studio__detail">
+              <div class="studio__styles" data-studio-detail="image">
+                <p class="studio__label">Una idea, cinco estilos</p>
+                <div class="chips" role="group" aria-label="Estilos">
+                  <button class="chip is-active" type="button" data-studio-style="0">Vidrio 3D</button>
+                  <button class="chip" type="button" data-studio-style="1">Foto</button>
+                  <button class="chip" type="button" data-studio-style="2">Papel recortado</button>
+                  <button class="chip" type="button" data-studio-style="3">Impreso retro</button>
+                  <button class="chip" type="button" data-studio-style="4">Neón</button>
+                </div>
+                <p class="copy copy--soft">Puedes elegir entre 21 estilos para tus imágenes o describir el que quieres.</p>
+              </div>
+              <div class="studio__styles" data-studio-detail="carousel" hidden>
+                <p class="studio__label">Un carrusel de cinco imágenes</p>
+                <p class="copy">Una portada con el gancho, tres imágenes que lo desarrollan y una invitación al final.</p>
+                <p class="copy copy--soft">Arrástralo o usa las flechas.</p>
+              </div>
+              <div class="studio__styles" data-studio-detail="film" hidden>
+                <p class="studio__label">Un video de textos animados, de 14 segundos</p>
+                <p class="copy">Frases y gráficos en movimiento, con música, efectos y el logo al cierre.</p>
+                <p class="copy copy--soft">Arranca en silencio: activa el sonido sobre el video.</p>
+              </div>
+            </div>
+
+            <p class="studio__more">
+              Los videos pueden ser de textos animados o una historia en escenas, con música y sonido. También eliges
+              los colores y la calidad, cambias el texto de cada imagen y pides retoques.
+              Todo lo que haces queda guardado en tu Biblioteca.
+            </p>
+          </div>
+        </div>
+
+        <!-- Los videos, en grande: se reproducen en silencio al llegar, y cada uno tiene su botón de sonido. -->
+        <div class="reels" data-reveal>
+          <div class="reels__text">
+            <h3 class="heading">Y en video, listo para subir</h3>
+            <p class="copy">Una historia en escenas o textos animados. Los dos llevan títulos, música, efectos y tu logo al cierre.</p>
+            <ul class="reels__list">
+              <li><img class="brand-avatar" src="assets/img/brands/mura.svg" alt="" width="22" height="22"><span><b>Mura Arquitectura</b>Historia en escenas · sale de un audio</span></li>
+              <li><img class="brand-avatar" src="assets/img/brands/sabila.svg" alt="" width="22" height="22"><span><b>Sábila</b>Historia en escenas · sale de su publicación que más gustó</span></li>
+            </ul>
+          </div>
+          <div class="reels__stage">
+            <figure class="reel reel--back">
+              <video src="assets/video/mura-light.mp4" poster="assets/video/mura-light.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Video de Mura Arquitectura: La luz también se diseña"></video>
+              <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sonido del video de Mura Arquitectura"><svg class="sound__off" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="sound__on" aria-hidden="true"><use href="#i-sound-on"/></svg><span data-sound-label>Activar sonido</span></button>
+            </figure>
+            <figure class="reel">
+              <video src="assets/video/sabila-texture.mp4" poster="assets/video/sabila-texture.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Video de Sábila: Textura real"></video>
+              <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sonido del video de Sábila"><svg class="sound__off" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="sound__on" aria-hidden="true"><use href="#i-sound-on"/></svg><span data-sound-label>Activar sonido</span></button>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ejemplos -->
+    <section class="section section--bleed" id="ejemplos" data-section>
+      <div class="wrap">
+        <div class="head">
+          <h2 class="display" data-sweep>Seis negocios y ninguno se ve igual.</h2>
+          <p class="lead" data-reveal>
+            Una clínica dental, un sistema de gestión de ventas, un estudio de arquitectura, un estudio contable,
+            una marca de cosmética y una nutricionista. Cada publicación dice de dónde salió.
+          </p>
+        </div>
+      </div>
+
+      <div class="wall" aria-label="Publicaciones de ejemplo">
+        <div class="marquee" data-marquee>
+          <div class="marquee__track">
+            <figure class="pub pub--tile"><img src="assets/img/cauce-halloween-1.webp" alt="Publicación de Cauce, gestión de ventas" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22"><span><b>Cauce</b>Sale de una fecha especial</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/mura-case.webp" alt="Publicación de Mura Arquitectura, arquitectura" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/mura.svg" alt="" width="22" height="22"><span><b>Mura Arquitectura</b>Sale de un trabajo de su sitio web</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/sabila-ingredients.webp" alt="Publicación de Sábila, cosmética natural" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/sabila.svg" alt="" width="22" height="22"><span><b>Sábila</b>Sale de su tienda online</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/ines-forbidden.webp" alt="Publicación de Inés Roldán Nutrición, nutrición" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/ines.svg" alt="" width="22" height="22"><span><b>Inés Roldán Nutrición</b>Sale de una duda que le repiten</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/sabila-routine.webp" alt="Publicación de Sábila, cosmética natural" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/sabila.svg" alt="" width="22" height="22"><span><b>Sábila</b>Sale de una pregunta por WhatsApp</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/lagos-order.webp" alt="Publicación de Lagos &amp; Asociados, estudio contable" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/lagos.svg" alt="" width="22" height="22"><span><b>Lagos &amp; Asociados</b>Sale de sus documentos</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/navia-emergency.webp" alt="Publicación de Navia Clínica Dental, clínica dental" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/navia.svg" alt="" width="22" height="22"><span><b>Navia Clínica Dental</b>Sale de su anuncio que más duró</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/cauce-leads-2.webp" alt="Publicación de Cauce, gestión de ventas" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22"><span><b>Cauce</b>Sale de sus chats de WhatsApp</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/mura-light.webp" alt="Publicación de Mura Arquitectura, arquitectura" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/mura.svg" alt="" width="22" height="22"><span><b>Mura Arquitectura</b>Sale de un audio</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="marquee marquee--reverse" data-marquee>
+          <div class="marquee__track">
+            <figure class="pub pub--tile"><img src="assets/img/ines-plate.webp" alt="Publicación de Inés Roldán Nutrición, nutrición" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/ines.svg" alt="" width="22" height="22"><span><b>Inés Roldán Nutrición</b>Sale de un audio</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/navia-myth.webp" alt="Publicación de Navia Clínica Dental, clínica dental" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/navia.svg" alt="" width="22" height="22"><span><b>Navia Clínica Dental</b>Sale de una pregunta por WhatsApp</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/lagos-year-end.webp" alt="Publicación de Lagos &amp; Asociados, estudio contable" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/lagos.svg" alt="" width="22" height="22"><span><b>Lagos &amp; Asociados</b>Sale de una fecha especial</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/mura-model.webp" alt="Publicación de Mura Arquitectura, arquitectura" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/mura.svg" alt="" width="22" height="22"><span><b>Mura Arquitectura</b>Sale de su sitio web</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/sabila-review.webp" alt="Publicación de Sábila, cosmética natural" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/sabila.svg" alt="" width="22" height="22"><span><b>Sábila</b>Sale de una reseña</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/cauce-blackfriday-style-retro.webp" alt="Publicación de Cauce, gestión de ventas" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22"><span><b>Cauce</b>Sale de una fecha especial</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/navia-orthodontics.webp" alt="Publicación de Navia Clínica Dental, clínica dental" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/navia.svg" alt="" width="22" height="22"><span><b>Navia Clínica Dental</b>Sale de una corrección del dueño</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/ines-breakfast.webp" alt="Publicación de Inés Roldán Nutrición, nutrición" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/ines.svg" alt="" width="22" height="22"><span><b>Inés Roldán Nutrición</b>Sale de su Instagram</span></figcaption></figure>
+            <figure class="pub pub--tile"><img src="assets/img/cauce-halloween-2.webp" alt="Publicación de Cauce, gestión de ventas" width="400" height="500" loading="lazy"><figcaption><img class="brand-avatar" src="assets/img/brands/cauce.svg" alt="" width="22" height="22"><span><b>Cauce</b>Sale de una fecha especial</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="fineprint fineprint--center">Las marcas y las publicaciones de esta página son de ejemplo.</p>
+      </div>
+    </section>
+
+    <!-- Precio: armado para el precio y el pago. Mientras no haya, cada botón suma a la lista de espera. -->
+    <section class="section" id="precio" data-section>
+      <div class="wrap">
+        <div class="head">
+          <h2 class="display" data-sweep>Pagas por lo que creas, y sabes cuánto cuesta antes de pedirlo.</h2>
+          <p class="lead" data-reveal>
+            Compras créditos y los usas cuando quieras. Antes de crear cada publicación ves cuántos créditos cuesta.
+          </p>
+        </div>
+
+        <p class="plans__note" data-reveal>
+          <b>Los precios todavía no están definidos.</b> Quienes están en la lista de espera los ven primero. Así van a quedar los planes.
+        </p>
+
+        <div class="plans" data-stagger>
+          <article class="plan">
+            <h3 class="plan__name">Para empezar</h3>
+            <p class="plan__for">Tu marca estudiada y tus primeras publicaciones.</p>
+            <p class="plan__price"><span class="plan__amount"><span>US$</span><b>00</b></span><i class="plan__lock"><svg><use href="#i-lock"/></svg>Precio por definir</i></p>
+            <p class="plan__credits">000 créditos</p>
+            <ul class="plan__list">
+              <li><svg><use href="#i-check"/></svg>Una marca</li>
+              <li><svg><use href="#i-check"/></svg>Créditos para tus primeras publicaciones</li>
+            </ul>
+            <a class="button button--ghost" href="#lista"><span class="cta-waitlist">Sumarme a la lista</span><span class="cta-checkout">Comprar créditos</span></a>
+          </article>
+
+          <article class="plan plan--main">
+            <span class="plan__flag">Recomendado</span>
+            <h3 class="plan__name">Para publicar todas las semanas</h3>
+            <p class="plan__for">Contenido constante para tu negocio.</p>
+            <p class="plan__price"><span class="plan__amount"><span>US$</span><b>00</b></span><i class="plan__lock"><svg><use href="#i-lock"/></svg>Precio por definir</i></p>
+            <p class="plan__credits">0.000 créditos</p>
+            <ul class="plan__list">
+              <li><svg><use href="#i-check"/></svg>Una marca</li>
+              <li><svg><use href="#i-check"/></svg>Créditos para publicar todas las semanas</li>
+            </ul>
+            <a class="button" href="#lista"><span class="cta-waitlist">Sumarme a la lista</span><span class="cta-checkout">Comprar créditos</span></a>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan__name">Para agencias</h3>
+            <p class="plan__for">Si llevas las redes de otros negocios.</p>
+            <p class="plan__price"><span class="plan__amount"><span>US$</span><b>000</b></span><i class="plan__lock"><svg><use href="#i-lock"/></svg>Precio por definir</i></p>
+            <p class="plan__credits">00.000 créditos</p>
+            <ul class="plan__list">
+              <li><svg><use href="#i-check"/></svg>Una marca por cliente, cada una con su cerebro</li>
+              <li><svg><use href="#i-check"/></svg>Usuarios para tu equipo</li>
+              <li><svg><use href="#i-check"/></svg>Créditos para todos tus clientes</li>
+            </ul>
+            <a class="button button--ghost" href="#lista"><span class="cta-waitlist">Sumarme a la lista</span><span class="cta-checkout">Comprar créditos</span></a>
+          </article>
+        </div>
+
+        <p class="plans__all" data-reveal>
+          Todos incluyen el estudio de tu marca y de tu competencia, imágenes, carruseles y videos, y todos los estilos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="section section--tight" id="preguntas">
+      <div class="wrap faq">
+        <h2 class="display display--small" data-sweep>Antes de sumarte</h2>
+        <div class="faq__list" data-reveal>
+          <details class="faq__item">
+            <summary>¿Puedo probarlo gratis?<svg><use href="#i-plus"/></svg></summary>
+            <p>No. Nuvads no tiene prueba gratis. Por eso esta página te muestra cómo trabaja, de punta a punta, antes de que decidas.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cuánto cuesta?<svg><use href="#i-plus"/></svg></summary>
+            <p>Todavía no está definido. Quienes están en la lista de espera ven el precio primero.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Qué necesita de mí para empezar?<svg><use href="#i-plus"/></svg></summary>
+            <p>Tus enlaces: tu sitio, tu Instagram, tu página de anuncios y, si tienes, tu ficha de Google Maps. Si quieres, sumas tus chats de WhatsApp, un audio contando tu negocio y tus fotos o documentos.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Qué pasa si entiende algo mal de mi negocio?<svg><use href="#i-plus"/></svg></summary>
+            <p>Lo corriges en Mi marca. Lo que escribes tú vale más que lo que leyó, y queda para todo lo que cree después.</p>
+          </details>
+          <details class="faq__item">
+            <summary>No tengo ficha de Google Maps. ¿Sirve igual?<svg><use href="#i-plus"/></svg></summary>
+            <p>Sí. Las reseñas son una fuente más: Nuvads también trabaja con tu sitio, un audio, tus documentos o tus chats.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Las publicaciones se van a parecer entre sí?<svg><use href="#i-plus"/></svg></summary>
+            <p>No tienen por qué. Cada idea sale de algo distinto de tu negocio, y en cada imagen eliges el estilo y los colores.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Publica por mí en mis redes?<svg><use href="#i-plus"/></svg></summary>
+            <p>No. Nuvads crea las publicaciones y tú decides cuándo y dónde subirlas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="closing" id="lista">
+      <div class="closing__fan closing__fan--left" aria-hidden="true">
+        <img src="assets/img/mura-case.webp" alt="" width="240" height="300" loading="lazy">
+        <img src="assets/img/cauce-leads-1.webp" alt="" width="240" height="300" loading="lazy">
+        <img src="assets/img/sabila-texture.webp" alt="" width="240" height="300" loading="lazy">
+      </div>
+      <div class="closing__fan closing__fan--right" aria-hidden="true">
+        <img src="assets/img/navia-emergency.webp" alt="" width="240" height="300" loading="lazy">
+        <img src="assets/img/ines-forbidden.webp" alt="" width="240" height="300" loading="lazy">
+        <img src="assets/img/cauce-halloween-1.webp" alt="" width="240" height="300" loading="lazy">
+      </div>
+      <div class="wrap closing__inner">
+        <img class="closing__logo" src="assets/img/nuvads-logo.svg" alt="" width="150" height="86">
+        <h2 class="display display--closing" data-sweep>Tu negocio ya dijo todo. <em class="voice">Ahora, que se vea.</em></h2>
+        <form class="waitlist" data-waitlist novalidate>
+          <label class="sr-only" for="waitlist-email-end">Tu email</label>
+          <input id="waitlist-email-end" class="waitlist__input" type="email" placeholder="nombre@tunegocio.com" autocomplete="email">
+          <button class="button" type="submit">Sumarme a la lista de espera<svg class="button__arrow"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="fineprint" data-waitlist-note aria-live="polite">Recibe el precio y la fecha de apertura de Nuvads.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/img/nuvads-lockup.svg" alt="Nuvads" width="220" height="42" loading="lazy">
+        <p>Primero te estudia. Después crea tu contenido.</p>
+      </div>
+      <nav class="footer__links" aria-label="Secciones, al pie">
+        <a href="#te-conoce">Cómo te estudia</a>
+        <a href="#crea">Qué crea</a>
+        <a href="#cerebro">Tu cerebro</a>
+        <a href="#precio">Precio</a>
+        <a href="#competencia">Tu competencia</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+    </div>
+    <div class="wrap footer__legal">
+      <span>© 2026 Nuvads</span>
+      <span>Las marcas y las publicaciones de esta página son de ejemplo.</span>
+    </div>
+  </footer>
+
+  <!-- El selector para probar colores. Es una herramienta de revisión: se saca antes de publicar la página. -->
+  <div class="tuner" data-tuner>
+    <div class="tuner__panel" data-tuner-panel hidden>
+      <div>
+        <p class="tuner__label">Fondo</p>
+        <div class="tuner__options" data-tuner-group="tone">
+          <button type="button" data-value="" style="--swatch:#262a35"><i></i>Tinta</button>
+          <button type="button" data-value="charcoal" style="--swatch:#2a2a2b"><i></i>Carbón</button>
+          <button type="button" data-value="midnight" style="--swatch:#1b2a47"><i></i>Medianoche</button>
+          <button type="button" data-value="petrol" style="--swatch:#1c373f"><i></i>Petróleo</button>
+          <button type="button" data-value="plum" style="--swatch:#32283f"><i></i>Ciruela</button>
+          <button type="button" data-value="forest" style="--swatch:#24372e"><i></i>Bosque</button>
+          <button type="button" data-value="espresso" style="--swatch:#372c28"><i></i>Espresso</button>
+          <button type="button" data-value="slate" style="--swatch:#3a3f4b"><i></i>Pizarra</button>
+        </div>
+      </div>
+      <div>
+        <p class="tuner__label">Acento</p>
+        <div class="tuner__options" data-tuner-group="accent">
+          <button type="button" data-value="" style="--swatch:linear-gradient(135deg,#2edcf2,#2e76ff)"><i></i>Logo</button>
+          <button type="button" data-value="pink" style="--swatch:#ff8fb8"><i></i>Rosa</button>
+          <button type="button" data-value="coral" style="--swatch:#ff8163"><i></i>Coral</button>
+          <button type="button" data-value="violet" style="--swatch:#a995ff"><i></i>Violeta</button>
+          <button type="button" data-value="mint" style="--swatch:#5fe3c0"><i></i>Menta</button>
+        </div>
+      </div>
+      <div>
+        <p class="tuner__label">Botones de precio</p>
+        <div class="tuner__options tuner__options--wide" data-tuner-group="pricing">
+          <button type="button" data-value="waitlist">Lista de espera</button>
+          <button type="button" data-value="checkout">Con pago</button>
+        </div>
+      </div>
+      <p class="tuner__hint">Solo para revisar. El fondo y el acento quedan guardados en este navegador.</p>
+    </div>
+    <button class="tuner__toggle" type="button" data-tuner-toggle aria-expanded="false">
+      <span class="tuner__drops" aria-hidden="true"><i></i><i></i></span><span>Colores</span>
+    </button>
+  </div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
