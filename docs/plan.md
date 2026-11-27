@@ -15,8 +15,13 @@ revisión de Astra de los textos, de los videos y del código.
   `css/landing.css`, `js/landing.js`, `assets/img/` y `assets/video/`. No usa nada de la raíz.
 - Se abre con `web-landing/index.html` en el navegador.
 - El panel de la app de Claude no carga los estilos de un archivo local, y oculto no corre las animaciones. Para
-  verla ahí hace falta servir la carpeta, por ejemplo con `python3 -m http.server` dentro de `web-landing/`. No hay
-  puerto ni dominio definidos.
+  verla ahí hace falta servir la carpeta.
+- `web-landing/Makefile` (lo pidió el usuario, 27/11/2026: «un Makefile adentro con un make up y make down»):
+  `make up` sirve la carpeta con `python3 -m http.server` en segundo plano y `make down` la baja. Se corren dentro
+  de `web-landing/`, o desde la raíz con `make -C web-landing up`. El proceso se anota en
+  `/tmp/nuvads-landing-<puerto>.pid` y su salida en `/tmp/nuvads-landing-<puerto>.log`.
+- El puerto por defecto, 37887 en 127.0.0.1, lo eligió la sesión y el usuario no lo aprobó; se cambia con
+  `make up PORT=9000` (y el mismo `PORT` en `make down`). No hay dominio definido.
 - El botón "Colores", fijo abajo a la derecha. El usuario pidió «un selector abajo a la derecha que me permita
   variar distintos tonos de oscuro (y si querés otras opciones de colores bienvenidas, pero al menos 5 o 6
   propuestas de oscuro)»: tiene 8 fondos oscuros (Tinta, Carbón, Medianoche, Petróleo, Ciruela, Bosque, Espresso,
