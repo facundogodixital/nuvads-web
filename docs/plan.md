@@ -34,6 +34,26 @@ revisión de Astra de los textos, de los videos y del código.
   el navegador (`localStorage`). Es una herramienta de revisión: se saca antes de publicar la página.
 - `?still` muestra la página armada, sin entradas ni nada que avance solo: sirve para capturarla entera.
 
+## Publicación y lista de espera
+
+- Acordado con el usuario (28/11/2026): Cloudflare, con el DNS de `nuvads.ai` en Cloudflare y la web en
+  `nuvads.ai` («dominio principal nuvads.ai»; `www` solo para que no falle, «no estamos más en los 90»). El dominio
+  está registrado en Porkbun, con los nameservers de Cloudflare.
+- Es un Worker, `nuvads-web`, en la cuenta de Cloudflare de Nuvads; `wrangler.jsonc` es su configuración. Sirve
+  `public/` tal como está y el código de `src/index.js` atiende la lista de espera. Cloudflare lo publica solo con
+  cada push a master del repo de GitHub, que conectó el usuario desde el panel (con acceso solo a `nuvads-web`).
+- Mientras el dominio no esté activo, se ve en `https://nuvads-web.nuvads.workers.dev/`.
+- La lista de espera, por ahora, solo guarda los mails (el usuario, 28/11/2026: «solo guardarlos»). Los dos
+  formularios mandan el mail a `POST /api/waitlist`; el Worker lo guarda en la tabla `waitlist_emails` de la base
+  D1 `nuvads-web`, en minúsculas y una sola vez por mail, con su fecha de alta. La tabla está en
+  `migrations/0001_create_waitlist_emails.sql` y se creó por la API de Cloudflare, no con Wrangler. Los mails se
+  ven en el panel de Cloudflare, en D1.
+- Contra los robots, cada formulario lleva un campo oculto (`website`): si llega completo, el Worker contesta que
+  lo guardó sin guardar nada. Si entra basura igual, el siguiente paso es Turnstile.
+- Eligió la sesión: Workers en lugar de Pages (lo que Cloudflare recomienda para un proyecto nuevo), los nombres
+  `nuvads-web` del Worker y de la base, el subdominio de prueba `nuvads.workers.dev`, el nombre de la tabla, los
+  textos que muestra el formulario al anotar y los logs del Worker encendidos.
+
 ## Cómo está armada
 
 De arriba abajo:
@@ -82,8 +102,6 @@ De arriba abajo:
   `config/content.php`; los efectos de sonido son sintetizados, porque `generateSoundEffect` devolvió 422 (ver
   Pendiente).
 - En la carpeta las imágenes quedan en WebP de 800 px y los videos comprimidos; los originales no están en el repo.
-- Los campos de email no llevan `name` mientras la lista no esté conectada: sin JavaScript, el navegador no manda
-  la dirección en la URL.
 
 ## Lo que decidió la sesión al construirla
 
@@ -118,7 +136,6 @@ estas decisiones antes. Se revisan con él.
   capturadas: las marcas inventadas no están cargadas en la base.
 - Los tres planes, sus nombres y lo que incluye cada uno son de relleno: nadie decidió el precio ni cómo se
   empaqueta. En modo lista de espera dicen "Precio por definir"; en modo pago, los importes son ceros.
-- El formulario de la lista de espera no guarda nada: al enviarlo avisa que la lista no está conectada.
 - El gasto de esta versión, estimado con los precios de `config/credits.php` (no quedó registrado en
   `provider_costs`): unos US$ 4,90 en fal, por 60 imágenes en calidad alta y 30 segundos de video, de los US$ 7 que
   autorizó el usuario; y unos US$ 0,12 en ElevenLabs, por 47 segundos de música, de los US$ 2 autorizados.
@@ -145,8 +162,8 @@ estas decisiones antes. Se revisan con él.
     el botón de sonido que describía un estado, y lo que el doc escribía como pedido del usuario sin serlo.
   - A medias: quedan algunas líneas del script que encadenan operaciones.
   - Esperan la decisión del usuario: la técnica sin Vue, Google Fonts, las frases sobre el cobro, las marcas
-    inventadas frente a la regla de usar las de la base, y el botón de la lista de espera, que todavía no suma a
-    nadie.
+    inventadas frente a la regla de usar las de la base, y el botón de la lista de espera, que entonces no sumaba a
+    nadie (ya guarda: ver "Publicación y lista de espera").
 
 ## Lo que pidió el usuario (26/11/2026)
 
@@ -371,17 +388,8 @@ Cómo queda como el dueño quiere:
   nombres y los contenidos de las marcas, los dos videos y la segunda letra.
 - Que elija el fondo y el acento con el selector; después se saca el selector.
 - Que apruebe la técnica (sin Vue) y decida si las letras siguen viniendo de Google Fonts.
-- El botón "Sumarme a la lista de espera" todavía no suma a nadie: la página no se publica así.
-- Dónde y cómo se guardan los emails de la lista de espera. El usuario: por ahora, «solo guardarlos» (28/11/2026).
-  Propuesta de la sesión, sin aprobar: una tabla en D1, la base de Cloudflare, con el mail y la fecha de alta, que
-  llena una función de Cloudflare junto a la web; un campo oculto contra los bots; Wrangler por `npx` para crear la
-  base y probar la función en local.
-- Publicarla. Acordado con el usuario (28/11/2026): Cloudflare, con el DNS de `nuvads.ai` en Cloudflare y la web
-  en `nuvads.ai` («dominio principal nuvads.ai»; `www` solo para que no falle). El dominio está registrado en
-  Porkbun, con los nameservers de Cloudflare. Se publica con Workers (lo que Cloudflare recomienda para un proyecto
-  nuevo), con `wrangler.jsonc` sirviendo `public/`. Eligió la sesión: el nombre `nuvads-web` y el subdominio de
-  prueba `nuvads.workers.dev`. Falta conectar el repo de GitHub, sumar el dominio al Worker y que `www` lleve a
-  `nuvads.ai`.
+- Sumar `nuvads.ai` al Worker y que `www.nuvads.ai` lleve a `nuvads.ai`, cuando Cloudflare dé por activo el
+  dominio.
 - Las fotos de negocios del punto 2 de la identidad: la landing no tiene fotos de negocios con piezas flotando.
   Falta que el usuario decida si vuelven.
 - `ElevenLabsHelper::generateSoundEffect` devolvió 422 al llamarlo desde tinker: la API no acepta el formato
