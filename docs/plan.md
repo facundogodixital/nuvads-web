@@ -42,7 +42,9 @@ revisión de Astra de los textos, de los videos y del código.
 - Es un Worker, `nuvads-web`, en la cuenta de Cloudflare de Nuvads; `wrangler.jsonc` es su configuración. Sirve
   `public/` tal como está y el código de `src/index.js` atiende la lista de espera. Cloudflare lo publica solo con
   cada push a master del repo de GitHub, que conectó el usuario desde el panel (con acceso solo a `nuvads-web`).
-- Mientras el dominio no esté activo, se ve en `https://nuvads-web.nuvads.workers.dev/`.
+- Se ve en `https://nuvads.ai/` y también en `https://nuvads-web.nuvads.workers.dev/`. Los dos dominios del Worker
+  están en `wrangler.jsonc`. `www.nuvads.ai` lleva a `nuvads.ai` con una regla de redirección (301) de la zona,
+  creada por la API de Cloudflare, y la zona tiene encendido "Always Use HTTPS".
 - La lista de espera, por ahora, solo guarda los mails (el usuario, 28/11/2026: «solo guardarlos»). Los dos
   formularios mandan el mail a `POST /api/waitlist`; el Worker lo guarda en la tabla `waitlist_emails` de la base
   D1 `nuvads-web`, en minúsculas y una sola vez por mail, con su fecha de alta. La tabla está en
@@ -388,8 +390,6 @@ Cómo queda como el dueño quiere:
   nombres y los contenidos de las marcas, los dos videos y la segunda letra.
 - Que elija el fondo y el acento con el selector; después se saca el selector.
 - Que apruebe la técnica (sin Vue) y decida si las letras siguen viniendo de Google Fonts.
-- Sumar `nuvads.ai` al Worker y que `www.nuvads.ai` lleve a `nuvads.ai`, cuando Cloudflare dé por activo el
-  dominio.
 - Las fotos de negocios del punto 2 de la identidad: la landing no tiene fotos de negocios con piezas flotando.
   Falta que el usuario decida si vuelven.
 - `ElevenLabsHelper::generateSoundEffect` devolvió 422 al llamarlo desde tinker: la API no acepta el formato
