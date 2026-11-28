@@ -4,6 +4,11 @@
   "name": "nuvads-web",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
+  // www.nuvads.ai está solo para que no falle: una regla de redirección de Cloudflare lo lleva a nuvads.ai.
+  "routes": [
+    { "pattern": "nuvads.ai", "custom_domain": true },
+    { "pattern": "www.nuvads.ai", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
