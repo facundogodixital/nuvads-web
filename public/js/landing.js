@@ -955,17 +955,48 @@
   }
 
 
-  // La lista de espera todavía no guarda nada: el pedido no sale de la página y no se confirma una inscripción.
+  // La lista de espera: manda el mail al Worker (src/index.js), que lo guarda en D1, y avisa cómo salió.
   function initWaitlistForms() {
     const forms = document.querySelectorAll('[data-waitlist]');
 
     forms.forEach(function (form) {
-      form.addEventListener('submit', function (event) {
+      const note = form.parentElement.querySelector('[data-waitlist-note]');
+      const emailInput = form.querySelector('input[name="email"]');
+      const submitButton = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async function (event) {
         event.preventDefault();
 
-        const note = form.parentElement.querySelector('[data-waitlist-note]');
-        if (note) {
-          note.textContent = 'La lista de espera todavía no está conectada.';
+        const isEmailValid = emailInput.checkValidity();
+        if (!isEmailValid) {
+          note.textContent = 'Revisa el email: parece incompleto.';
+          emailInput.focus();
+          return;
+        }
+
+        submitButton.disabled = true;
+        note.textContent = 'Anotándote…';
+
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const isRejectedEmail = response.status === 422;
+          if (isRejectedEmail) {
+            note.textContent = 'Revisa el email: parece incompleto.';
+            emailInput.focus();
+            return;
+          }
+          if (!response.ok) {
+            throw new Error(`La lista de espera respondió ${response.status}: ${await response.text()}`);
+          }
+
+          form.reset();
+          note.textContent = 'Listo, ya estás en la lista. Te avisamos el precio y la fecha de apertura.';
+        } catch (error) {
+          // Lo que falló queda en la consola; a la persona se le pide que vuelva a probar.
+          console.error(error);
+          note.textContent = 'No pudimos anotarte. Prueba de nuevo en un momento.';
+        } finally {
+          submitButton.disabled = false;
         }
       });
     });

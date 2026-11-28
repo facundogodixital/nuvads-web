@@ -1,8 +1,22 @@
-// Configuración de Cloudflare Workers: publica public/ tal como está, sin paso de build.
+// Configuración de Cloudflare Workers: publica public/ tal como está, sin paso de build, y el Worker de src/
+// atiende la lista de espera, que se guarda en la base D1 nuvads-web.
 {
   "name": "nuvads-web",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nuvads-web",
+      "database_id": "3e9c0381-7018-4df3-8090-05b58229b871",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
   }
 }

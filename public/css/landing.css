@@ -541,6 +541,15 @@ mark {
   outline: none;
 }
 
+/* El campo trampa contra los robots queda fuera de la vista y no ocupa lugar. */
+.waitlist__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
 .waitlist:focus-within {
   border-color: var(--accent);
 }

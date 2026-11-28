@@ -131,9 +131,11 @@
           Nuvads lee tu sitio, tus redes, tus reseñas y tus chats, y estudia a tu competencia.
           Guarda lo que aprende en un perfil que puedes corregir, y con eso crea imágenes, carruseles y videos.
         </p>
-        <form class="waitlist" data-waitlist novalidate>
+        <form class="waitlist" data-waitlist action="/api/waitlist" method="post" novalidate>
           <label class="sr-only" for="waitlist-email-top">Tu email</label>
-          <input id="waitlist-email-top" class="waitlist__input" type="email" placeholder="nombre@tunegocio.com" autocomplete="email">
+          <input id="waitlist-email-top" class="waitlist__input" type="email" name="email" placeholder="nombre@tunegocio.com" autocomplete="email" required>
+          <!-- Campo trampa: una persona no lo ve; si llega completo, lo mandó un robot. -->
+          <input class="waitlist__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="button" type="submit">Sumarme a la lista de espera<svg class="button__arrow"><use href="#i-arrow"/></svg></button>
         </form>
         <p class="fineprint fineprint--note" data-waitlist-note aria-live="polite"></p>
@@ -879,9 +881,11 @@
       <div class="wrap closing__inner">
         <img class="closing__logo" src="assets/img/nuvads-logo.svg" alt="" width="150" height="86">
         <h2 class="display display--closing" data-sweep>Tu negocio ya dijo todo. <em class="voice">Ahora, que se vea.</em></h2>
-        <form class="waitlist" data-waitlist novalidate>
+        <form class="waitlist" data-waitlist action="/api/waitlist" method="post" novalidate>
           <label class="sr-only" for="waitlist-email-end">Tu email</label>
-          <input id="waitlist-email-end" class="waitlist__input" type="email" placeholder="nombre@tunegocio.com" autocomplete="email">
+          <input id="waitlist-email-end" class="waitlist__input" type="email" name="email" placeholder="nombre@tunegocio.com" autocomplete="email" required>
+          <!-- Campo trampa: una persona no lo ve; si llega completo, lo mandó un robot. -->
+          <input class="waitlist__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="button" type="submit">Sumarme a la lista de espera<svg class="button__arrow"><use href="#i-arrow"/></svg></button>
         </form>
         <p class="fineprint" data-waitlist-note aria-live="polite">Recibe el precio y la fecha de apertura de Nuvads.</p>
