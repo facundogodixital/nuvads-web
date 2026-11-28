@@ -4,21 +4,25 @@ Plan en construcción. Acá se anota lo que se va acordando con el usuario para 
 
 ## Paso en curso
 
-Cuarta versión de la landing hecha, en `web-landing/`. El usuario la vio y la aprobó con un ajuste en la apertura,
+Cuarta versión de la landing hecha. El usuario la vio y la aprobó con un ajuste en la apertura,
 ya aplicado (ver "Lo que pidió el usuario"). Quedan abiertas las decisiones de "Pendiente". Las imágenes pasaron dos filtros a ciegas, y la página,
 dos rondas de agentes adversariales (Opus, y Astra desde Codex con la suscripción del usuario), además de una
 revisión de Astra de los textos, de los videos y del código.
 
 ## Dónde vive y cómo se mira
 
-- Todo está en `web-landing/`, aislado del resto del proyecto (el usuario, 26/11/2026): `index.html`,
-  `css/landing.css`, `js/landing.js`, `assets/img/` y `assets/video/`. No usa nada de la raíz.
-- Se abre con `web-landing/index.html` en el navegador.
+- La web tiene su propio repo, `nuvads-web` (en esta máquina, `/var/www/html/nuvads-web`), separado del de la app,
+  `nuvads`. El usuario aprobó separarla (28/11/2026) para que Cloudflare vea solo la web y cada lado se publique por
+  su cuenta. Nació en `web-landing/` del repo de la app, aislada del resto (el usuario, 26/11/2026); sus commits se
+  trajeron con el historial y conservan los mensajes de entonces, que nombran esas rutas.
+- `public/` es lo que se publica: `index.html`, `css/landing.css`, `js/landing.js`, `assets/img/` y
+  `assets/video/`. Fuera de `public/` va lo que no se sirve, como este plan, para que no quede a la vista en la web.
+  Esta división la eligió la sesión.
+- Se abre con `public/index.html` en el navegador.
 - El panel de la app de Claude no carga los estilos de un archivo local, y oculto no corre las animaciones. Para
   verla ahí hace falta servir la carpeta.
-- `web-landing/Makefile` (lo pidió el usuario, 27/11/2026: «un Makefile adentro con un make up y make down»):
-  `make up` sirve la carpeta con `python3 -m http.server` en segundo plano y `make down` la baja. Se corren dentro
-  de `web-landing/`, o desde la raíz con `make -C web-landing up`. El proceso se anota en
+- `Makefile` (lo pidió el usuario, 27/11/2026: «un Makefile adentro con un make up y make down»): `make up` sirve
+  `public/` con `python3 -m http.server` en segundo plano y `make down` la baja. El proceso se anota en
   `/tmp/nuvads-landing-<puerto>.pid` y su salida en `/tmp/nuvads-landing-<puerto>.log`.
 - El puerto por defecto, 37887 en 127.0.0.1, lo eligió la sesión y el usuario no lo aprobó; se cambia con
   `make up PORT=9000` (y el mismo `PORT` en `make down`). No hay dominio definido.
@@ -65,7 +69,7 @@ De arriba abajo:
   (sistema de gestión de ventas), Mura Arquitectura, Lagos & Asociados (estudio contable), Sábila (cosmética natural)
   e Inés Roldán Nutrición. También son inventados los competidores de Navia (Sonrisa Plus, Dental Norte, Clínica
   Vértice) y todos los números.
-- Cada marca tiene su kit: un logo, una paleta y dos letras. Los logos están en `web-landing/assets/img/brands/`
+- Cada marca tiene su kit: un logo, una paleta y dos letras. Los logos están en `public/assets/img/brands/`
   (el ícono de cada una y el logo completo de Navia).
 - Las imágenes se hicieron como las hace la app: con la plantilla del prompt de `PieceImagePromptGenerator`, los
   estilos de `config/content.php` y el logo de la marca pasado como referencia a `FalImagesHelper`, en calidad alta.
@@ -133,7 +137,8 @@ estas decisiones antes. Se revisan con él.
 - Para pasar los logos y las imágenes a retocar como referencia hubo que subirlos al bucket, a `landing-tmp/`.
   Esos 15 archivos ya se borraron.
 - Los originales pagos (las imágenes en PNG, las escenas de video, la música y los archivos con que se armaron los
-  videos) están solo en la carpeta temporal de la sesión, fuera del repo.
+  videos, 104 MB) están en el repo de la app, en `storage/app/landing-originals/`, que git no guarda. Se quedaron
+  ahí al separar la web porque los scripts que los generaron usan la app.
 - El revisor de código del proyecto corrió sobre esta versión (26/11/2026), con 16 observaciones.
   - Aplicado: los nombres de código en inglés, los nombres de variables por lo que contienen, los errores que se
     descartaban sin dejar rastro, el bloque de estilos que volvía a definir reglas (quedó integrado en cada regla),
@@ -367,7 +372,13 @@ Cómo queda como el dueño quiere:
 - Que elija el fondo y el acento con el selector; después se saca el selector.
 - Que apruebe la técnica (sin Vue) y decida si las letras siguen viniendo de Google Fonts.
 - El botón "Sumarme a la lista de espera" todavía no suma a nadie: la página no se publica así.
-- Dónde y cómo se guardan los emails de la lista de espera.
+- Dónde y cómo se guardan los emails de la lista de espera. El usuario: por ahora, «solo guardarlos» (28/11/2026).
+  Propuesta de la sesión, sin aprobar: una tabla en D1, la base de Cloudflare, con el mail y la fecha de alta, que
+  llena una función de Cloudflare junto a la web; un campo oculto contra los bots; Wrangler por `npx` para crear la
+  base y probar la función en local.
+- Dónde se publica. El usuario compró `nuvads.ai` en Porkbun y abrió una cuenta personal en Cloudflare
+  (28/11/2026). Propuesta de la sesión, sin aprobar: Cloudflare Pages, publicando desde master, con el DNS del
+  dominio pasado a Cloudflare para que la web vaya en `nuvads.ai` y la app en un subdominio.
 - Las fotos de negocios del punto 2 de la identidad: la landing no tiene fotos de negocios con piezas flotando.
   Falta que el usuario decida si vuelven.
 - `ElevenLabsHelper::generateSoundEffect` devolvió 422 al llamarlo desde tinker: la API no acepta el formato

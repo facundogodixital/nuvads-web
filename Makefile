@@ -1,12 +1,12 @@
 .DEFAULT_GOAL := help
 
-# Sirve la carpeta de la landing en esta máquina para mirarla en el navegador.
+# Sirve public/, la carpeta que se publica, en esta máquina para mirarla en el navegador.
 # El puerto se puede cambiar al llamar: make up PORT=9000 (y el mismo PORT en make down).
 HOST := 127.0.0.1
 PORT ?= 37887
 
 LANDING_URL := http://$(HOST):$(PORT)/
-LANDING_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+LANDING_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))public
 SERVER_PID_FILE := /tmp/nuvads-landing-$(PORT).pid
 SERVER_LOG_FILE := /tmp/nuvads-landing-$(PORT).log
 
