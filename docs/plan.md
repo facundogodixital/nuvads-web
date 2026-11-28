@@ -376,9 +376,12 @@ Cómo queda como el dueño quiere:
   Propuesta de la sesión, sin aprobar: una tabla en D1, la base de Cloudflare, con el mail y la fecha de alta, que
   llena una función de Cloudflare junto a la web; un campo oculto contra los bots; Wrangler por `npx` para crear la
   base y probar la función en local.
-- Dónde se publica. El usuario compró `nuvads.ai` en Porkbun y abrió una cuenta personal en Cloudflare
-  (28/11/2026). Propuesta de la sesión, sin aprobar: Cloudflare Pages, publicando desde master, con el DNS del
-  dominio pasado a Cloudflare para que la web vaya en `nuvads.ai` y la app en un subdominio.
+- Publicarla. Acordado con el usuario (28/11/2026): Cloudflare, con el DNS de `nuvads.ai` en Cloudflare y la web
+  en `nuvads.ai` («dominio principal nuvads.ai»; `www` solo para que no falle). El dominio está registrado en
+  Porkbun, con los nameservers de Cloudflare. Se publica con Workers (lo que Cloudflare recomienda para un proyecto
+  nuevo), con `wrangler.jsonc` sirviendo `public/`. Eligió la sesión: el nombre `nuvads-web` y el subdominio de
+  prueba `nuvads.workers.dev`. Falta conectar el repo de GitHub, sumar el dominio al Worker y que `www` lleve a
+  `nuvads.ai`.
 - Las fotos de negocios del punto 2 de la identidad: la landing no tiene fotos de negocios con piezas flotando.
   Falta que el usuario decida si vuelven.
 - `ElevenLabsHelper::generateSoundEffect` devolvió 422 al llamarlo desde tinker: la API no acepta el formato

@@ -1,0 +1,8 @@
+// Configuración de Cloudflare Workers: publica public/ tal como está, sin paso de build.
+{
+  "name": "nuvads-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
