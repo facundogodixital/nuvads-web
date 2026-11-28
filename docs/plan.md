@@ -56,6 +56,25 @@ revisión de Astra de los textos, de los videos y del código.
   `nuvads-web` del Worker y de la base, el subdominio de prueba `nuvads.workers.dev`, el nombre de la tabla, los
   textos que muestra el formulario al anotar y los logs del Worker encendidos.
 
+## Páginas legales
+
+- El usuario pidió (28/11/2026) términos y condiciones, privacidad y, si hacía falta, una página de empresa, como
+  las de 100ads.ai, con enlaces chicos en el pie. La empresa es suya: FFST Digital Services LLC, de Wyoming.
+- Propuso la sesión, pendiente de que el usuario lo apruebe: solo dos páginas, `public/terminos.html` y
+  `public/privacidad.html` (Cloudflare las sirve como `/terminos` y `/privacidad`). La de empresa de 100ads es la
+  ficha que piden los procesadores de pago; mientras Nuvads no venda, el nombre de la sociedad va en el pie y en el
+  contacto de cada página.
+- Los textos son propios, en "tú", y dicen solo lo que el sitio hace hoy: guarda el mail de la lista de espera y
+  su fecha, en D1 en Estados Unidos (región ENAM); Cloudflare sirve el sitio y Google Fonts recibe la IP de quien
+  lo visita; no hay cookies ni medición. Los términos cubren el sitio y la lista de espera, no la venta: precios,
+  créditos, pagos y reembolsos se escriben antes de abrir, cuando estén decididos. Si se suma una herramienta de
+  medición, un proveedor o un dato nuevo, se actualiza la política de privacidad.
+- Cada formulario de la lista de espera lleva debajo un aviso con enlace a la política de privacidad. El pie suma
+  el nombre de la sociedad y los enlaces a las dos páginas.
+- Datos del usuario (28/11/2026): el nombre legal es «FFST Digital Services LLC»; el domicilio publicado es el de
+  su agente registrado, que figura en el Operating Agreement (30 N Gould St, Ste N, Sheridan, WY 82801); el email
+  de contacto es `nuvads.ai@gmail.com`.
+
 ## Cómo está armada
 
 De arriba abajo:

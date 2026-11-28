@@ -3231,6 +3231,116 @@ html.is-still {
   color: var(--ink-faint);
 }
 
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer__legal a,
+.waitlist-privacy a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.footer__legal a:hover,
+.waitlist-privacy a:hover {
+  color: var(--ink);
+}
+
+/* En las páginas legales el pie es solo la franja de abajo: sin la segunda línea. */
+.footer--legal .footer__legal {
+  border-top: 0;
+}
+
+/* El aviso de privacidad debajo de cada formulario de la lista de espera. */
+.waitlist-privacy {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+
+/* Páginas legales: términos y privacidad. Una columna de lectura, sin la animación de la portada. */
+
+.legal-bar {
+  border-bottom: 1px solid var(--stage-line);
+}
+
+.legal-bar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 20px;
+}
+
+.legal-bar__brand {
+  display: flex;
+}
+
+.legal-bar__back {
+  font-size: 15px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.legal-bar__back:hover {
+  color: var(--ink);
+}
+
+.legal {
+  max-width: calc(720px + var(--gutter) * 2);
+  padding-block: clamp(40px, 6vw, 80px);
+  color: var(--ink-soft);
+}
+
+.legal__title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.legal__date {
+  margin-block: 12px 32px;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+.legal h2 {
+  margin-block: 40px 12px;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.legal p,
+.legal ul {
+  margin-block: 0 14px;
+}
+
+.legal ul {
+  padding-left: 1.2em;
+}
+
+.legal li + li {
+  margin-top: 8px;
+}
+
+.legal b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
 
 /* El selector para probar colores: fijo abajo a la derecha. Es una herramienta de revisión. */
 
