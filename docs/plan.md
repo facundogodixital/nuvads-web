@@ -69,8 +69,8 @@ revisión de Astra de los textos, de los videos y del código.
   lo visita; no hay cookies ni medición. Los términos cubren el sitio y la lista de espera, no la venta: precios,
   créditos, pagos y reembolsos se escriben antes de abrir, cuando estén decididos. Si se suma una herramienta de
   medición, un proveedor o un dato nuevo, se actualiza la política de privacidad.
-- Cada formulario de la lista de espera lleva debajo un aviso con enlace a la política de privacidad. El pie suma
-  el nombre de la sociedad y los enlaces a las dos páginas.
+- El pie suma el nombre de la sociedad y los enlaces chicos a las dos páginas. Debajo de los formularios no va
+  ningún aviso de privacidad: el usuario lo pidió sacar (28/11/2026: «no estamos en la union europea»).
 - Datos del usuario (28/11/2026): el nombre legal es «FFST Digital Services LLC»; el domicilio publicado es el de
   su agente registrado, que figura en el Operating Agreement (30 N Gould St, Ste N, Sheridan, WY 82801); el email
   de contacto es `nuvads.ai@gmail.com`.

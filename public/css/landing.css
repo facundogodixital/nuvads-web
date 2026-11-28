@@ -3237,26 +3237,18 @@ html.is-still {
   gap: 8px 20px;
 }
 
-.footer__legal a,
-.waitlist-privacy a {
+.footer__legal a {
   color: inherit;
   text-underline-offset: 3px;
 }
 
-.footer__legal a:hover,
-.waitlist-privacy a:hover {
+.footer__legal a:hover {
   color: var(--ink);
 }
 
 /* En las páginas legales el pie es solo la franja de abajo: sin la segunda línea. */
 .footer--legal .footer__legal {
   border-top: 0;
-}
-
-/* El aviso de privacidad debajo de cada formulario de la lista de espera. */
-.waitlist-privacy {
-  font-size: 13px;
-  color: var(--ink-faint);
 }
 
 
